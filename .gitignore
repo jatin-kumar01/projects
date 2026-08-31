@@ -1,0 +1,36 @@
+# Environment & Local Configuration
+.env
+*.env.local
+
+# Build Outputs & Package Archives
+target/
+**/target/
+build/
+**/build/
+*.zip
+*.jar
+*.war
+
+# Maven Wrapper & Cache
+.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.tsv
+
+# IDE & Editor Files
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Frontend dependencies & build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/

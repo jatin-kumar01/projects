@@ -1,0 +1,30 @@
+name: skillbid-infrastructure
+
+services:
+  postgres:
+    image: 'postgres:17-alpine'
+    container_name: skillbid-postgres
+    environment:
+      POSTGRES_USER: skillbid_user
+      POSTGRES_PASSWORD: '56781234'
+      POSTGRES_DB: auth_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./docker-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skillbid_user -d auth_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: 'redis:7.2-alpine'
+    container_name: skillbid-redis
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

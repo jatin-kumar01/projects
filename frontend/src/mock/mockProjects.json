@@ -1,0 +1,41 @@
+[
+  {
+    "id": "p-101",
+    "clientId": "u-002",
+    "title": "Build Spring Boot Microservice Marketplace Engine",
+    "description": "We need a robust Java 21 & Spring Boot 3 microservices backend with PostgreSQL and Redis atomic bidding integration.",
+    "minBudget": 1500,
+    "maxBudget": 3500,
+    "status": "ACTIVE",
+    "maxBidsAllowed": 50,
+    "currentBidsCount": 12,
+    "skills": ["Java", "Spring Boot", "PostgreSQL", "Redis"],
+    "createdAt": "2026-08-01T10:00:00Z"
+  },
+  {
+    "id": "p-102",
+    "clientId": "u-002",
+    "title": "React 19 Dashboard for FinTech Platform",
+    "description": "Looking for a React + Tailwind specialist to build high-performance data visualization dashboards.",
+    "minBudget": 800,
+    "maxBudget": 1800,
+    "status": "ACTIVE",
+    "maxBidsAllowed": 30,
+    "currentBidsCount": 8,
+    "skills": ["React", "Tailwind CSS", "JavaScript"],
+    "createdAt": "2026-08-02T14:30:00Z"
+  },
+  {
+    "id": "p-103",
+    "clientId": "u-002",
+    "title": "Vue.js Enterprise Admin Panel",
+    "description": "Building a comprehensive admin dashboard with real-time analytics and user management.",
+    "minBudget": 1200,
+    "maxBudget": 2500,
+    "status": "ACTIVE",
+    "maxBidsAllowed": 25,
+    "currentBidsCount": 6,
+    "skills": ["Vue.js", "Node.js", "MongoDB"],
+    "createdAt": "2026-08-03T09:15:00Z"
+  }
+]

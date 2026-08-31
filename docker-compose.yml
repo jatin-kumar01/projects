@@ -1,0 +1,172 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: skillbid-postgres
+    environment:
+      POSTGRES_USER: skillbid_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-56781234}
+      POSTGRES_DB: auth_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/docker-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skillbid_user -d auth_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: skillbid-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  discovery:
+    build:
+      context: ./backend/skillbid-discovery
+    container_name: skillbid-discovery
+    ports:
+      - "8761:8761"
+
+  gateway:
+    build:
+      context: ./backend/skillbid-gateway
+    container_name: skillbid-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - EUREKA_URI=http://discovery:8761/eureka/
+    depends_on:
+      - discovery
+
+  auth-service:
+    build:
+      context: ./backend/skillbid-auth-service
+    container_name: skillbid-auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/auth_db
+      - DB_USERNAME=skillbid_user
+      - DB_PASSWORD=56781234
+      - REDIS_HOST=redis
+      - EUREKA_URI=http://discovery:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      discovery:
+        condition: service_started
+
+  profile-service:
+    build:
+      context: ./backend/skillbid-profile-service
+    container_name: skillbid-profile-service
+    ports:
+      - "8082:8082"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/profile_db
+      - DB_USERNAME=skillbid_user
+      - DB_PASSWORD=56781234
+      - REDIS_HOST=redis
+      - EUREKA_URI=http://discovery:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  project-service:
+    build:
+      context: ./backend/skillbid-project-service
+    container_name: skillbid-project-service
+    ports:
+      - "8083:8083"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/project_db
+      - DB_USERNAME=skillbid_user
+      - DB_PASSWORD=56781234
+      - EUREKA_URI=http://discovery:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  bidding-service:
+    build:
+      context: ./backend/skillbid-bidding-service
+    container_name: skillbid-bidding-service
+    ports:
+      - "8084:8084"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/bidding_db
+      - DB_USERNAME=skillbid_user
+      - DB_PASSWORD=56781234
+      - EUREKA_URI=http://discovery:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  chat-service:
+    build:
+      context: ./backend/skillbid-chat-service
+    container_name: skillbid-chat-service
+    ports:
+      - "8085:8085"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/chat_db
+      - DB_USERNAME=skillbid_user
+      - DB_PASSWORD=56781234
+      - EUREKA_URI=http://discovery:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ai-service:
+    build:
+      context: ./backend/skillbid-ai-service
+    container_name: skillbid-ai-service
+    ports:
+      - "8086:8086"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/ai_db
+      - DB_USERNAME=skillbid_user
+      - DB_PASSWORD=56781234
+      - EUREKA_URI=http://discovery:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  admin-service:
+    build:
+      context: ./backend/skillbid-admin-service
+    container_name: skillbid-admin-service
+    ports:
+      - "8087:8087"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/admin_db
+      - DB_USERNAME=skillbid_user
+      - DB_PASSWORD=56781234
+      - EUREKA_URI=http://discovery:8761/eureka/
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: skillbid-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - gateway
+
+volumes:
+  postgres_data:

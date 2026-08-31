@@ -1,0 +1,3 @@
+CREATE DATABASE profile_db;
+CREATE DATABASE bidding_db;
+CREATE DATABASE chat_db;
