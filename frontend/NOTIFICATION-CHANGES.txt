@@ -1,0 +1,22 @@
+SkillBid frontend notification update
+
+Only components/skillbid-app.tsx was modified. All other supplied project files were copied unchanged.
+
+Changes:
+- Keeps existing notification GET and unread-count API calls.
+- Adds a header bell dropdown with recent notifications.
+- Adds a 30-second refresh for notification list and unread count while the user is logged in and the tab is visible.
+- Adds All / Unread / Read filters to the existing Notifications page.
+- Adds Mark all as read using PATCH /api/notifications/read-all.
+- Uses existing PATCH /api/notifications/{id}/read for individual read actions.
+- Refreshes notification state after read actions.
+
+No tested project, proposal, contract, messaging, authentication, profile, admin or other business workflows were intentionally changed.
+
+Backend prerequisite:
+- API Gateway must route /api/notifications/** to NOTIFICATION-SERVICE.
+- Notification Service must be running and the logged-in JWT must be accepted by it.
+- Notifications will only appear when backend event-producing services create records. Frontend polling cannot create notifications itself.
+
+Validation:
+- TypeScript compiler was invoked, but a full type/build check could not complete because node_modules are not present in the supplied ZIP. Errors reported missing dependencies/types (Next, React, Axios, Lucide, etc.). Run pnpm install and pnpm build locally to complete verification.

@@ -1,0 +1,12 @@
+SkillBid Contract Service update
+
+Changes:
+- New contracts default to EscrowStatus.NOT_STARTED; no payment/escrow is represented as funded.
+- Contract approval completes the contract without marking escrow as released.
+- Added PATCH /api/contracts/{id}/cancel for the client or assigned freelancer.
+- Cancellation is allowed only while status is ACTIVE or SUBMITTED.
+- GET /api/contracts/my-contracts now resolves ADMIN, CLIENT, and FREELANCER roles explicitly; admins receive all contracts.
+- Existing API routes, DTO response shape, database entity columns, and service configuration are preserved.
+
+Build verification:
+- Maven package could not be completed in this environment because the Maven Wrapper distribution download failed.
